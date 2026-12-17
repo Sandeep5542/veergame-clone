@@ -3,6 +3,7 @@
 
 import {
   sqliteTable,
+  AnySQLiteColumn,
   text,
   integer,
   real,
@@ -57,7 +58,7 @@ export const users = sqliteTable('users', {
   google2faSecret: text('google_2fa_secret'),
   google2faEnabled: integer('google_2fa_enabled', { mode: 'boolean' }).notNull().default(false),
   inviteCode: text('invite_code', { length: 12 }).notNull().unique(),
-  parentId: text('parent_id').references(() => users.id, { onDelete: 'set null' }),
+  parentId: text('parent_id').references((): AnySQLiteColumn => users.id, { onDelete: 'set null' }),
   vipLevel: integer('vip_level').notNull().default(0),
   vipExp: integer('vip_exp').notNull().default(0),
   status: text('status', { enum: userStatus }).notNull().default('active'),
