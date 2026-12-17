@@ -3,7 +3,7 @@
 import { drizzle } from 'drizzle-orm/d1';
 import * as schema from './schema';
 
-// Cloudflare D1 binding type
+// Cloudflare D1 binding types (available at runtime)
 export interface Env {
   DB: D1Database;
   SESSIONS: KVNamespace;
@@ -11,7 +11,7 @@ export interface Env {
   FILES: R2Bucket;
 }
 
-// Create drizzle instance
+// Create drizzle instance for Cloudflare Workers/Pages
 export function createDb(env: Env) {
   return drizzle(env.DB, { schema });
 }
@@ -20,7 +20,8 @@ export function createDb(env: Env) {
 export type Db = ReturnType<typeof createDb>;
 export type Schema = typeof schema;
 
-// For local development with better-sqlite3
+// For local development with better-sqlite3 (separate entry point)
+// This won't be bundled in Cloudflare deployment
 let localDb: Db | null = null;
 
 export function getLocalDb(): Db {
@@ -30,7 +31,7 @@ export function getLocalDb(): Db {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const Database = require('better-sqlite3');
     const sqlite = new Database('dev.db');
-    localDb = drizzleSqlite(sqlite, { schema }) as unknown as Db;
+    localDb = drizzleSqlite(sqlite, { schema });
   }
   return localDb;
 }

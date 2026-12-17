@@ -13,6 +13,7 @@ const PUBLIC_PATHS = [
   '/maintenance',
   '/api/auth/register',
   '/api/auth/login',
+  '/api/auth/send-otp',
   '/api/auth/forgot-password',
   '/api/auth/reset-password',
   '/api/webhooks/razorpay',
@@ -26,7 +27,12 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip static files
-  if (pathname.startsWith('/_next') || pathname.startsWith('/static') || pathname.includes('.')) {
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/static') ||
+    pathname.includes('.') ||
+    pathname.startsWith('/favicon')
+  ) {
     return NextResponse.next();
   }
 
@@ -72,6 +78,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.png$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.png$|.*\\.jpg$|.*\\.svg$).*)',
   ],
 };
