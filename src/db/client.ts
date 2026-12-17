@@ -25,10 +25,12 @@ let localDb: Db | null = null;
 
 export function getLocalDb(): Db {
   if (!localDb) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { drizzle: drizzleSqlite } = require('drizzle-orm/better-sqlite3');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const Database = require('better-sqlite3');
     const sqlite = new Database('dev.db');
-    localDb = drizzleSqlite(sqlite, { schema });
+    localDb = drizzleSqlite(sqlite, { schema }) as unknown as Db;
   }
   return localDb;
 }
