@@ -1,0 +1,42 @@
+{
+  "name": "VeerGame Clone",
+  "short_name": "VeerGame",
+  "description": "Gaming platform with wallet, games, and promotions",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111217",
+  "theme_color": "#111217",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Wallet",
+      "short_name": "Wallet",
+      "description": "View wallet and transactions",
+      "url": "/wallet",
+      "icons": [{ "src": "/icon-wallet.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Games",
+      "short_name": "Games",
+      "description": "Play games",
+      "url": "/main",
+      "icons": [{ "src": "/icon-games.png", "sizes": "192x192" }]
+    }
+  ]
+}

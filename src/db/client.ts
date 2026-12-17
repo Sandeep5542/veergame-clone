@@ -1,0 +1,34 @@
+/* VeerGame Clone — Database Client (D1 / SQLite) */
+
+import { drizzle } from 'drizzle-orm/d1';
+import * as schema from './schema';
+
+// Cloudflare D1 binding type
+export interface Env {
+  DB: D1Database;
+  SESSIONS: KVNamespace;
+  RATE_LIMIT: KVNamespace;
+  FILES: R2Bucket;
+}
+
+// Create drizzle instance
+export function createDb(env: Env) {
+  return drizzle(env.DB, { schema });
+}
+
+// Type helpers
+export type Db = ReturnType<typeof createDb>;
+export type Schema = typeof schema;
+
+// For local development with better-sqlite3
+let localDb: Db | null = null;
+
+export function getLocalDb(): Db {
+  if (!localDb) {
+    const { drizzle: drizzleSqlite } = require('drizzle-orm/better-sqlite3');
+    const Database = require('better-sqlite3');
+    const sqlite = new Database('dev.db');
+    localDb = drizzleSqlite(sqlite, { schema });
+  }
+  return localDb;
+}

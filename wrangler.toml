@@ -1,0 +1,41 @@
+name = "veergame-clone"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = ".vercel/output/static"
+
+# Cloudflare D1 Database (SQLite)
+[[d1_databases]]
+binding = "DB"
+database_name = "veergame-db"
+database_id = "your-database-id-here"
+
+# KV for sessions, rate limiting
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "your-kv-namespace-id"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "your-rate-limit-kv-id"
+
+# R2 for file uploads (KYC, avatars)
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "veergame-files"
+
+# Environment variables (set in Cloudflare dashboard)
+# RAZORPAY_KEY_ID = ""
+# RAZORPAY_KEY_SECRET = ""
+# RAZORPAY_WEBHOOK_SECRET = ""
+# STRIPE_SECRET_KEY = ""
+# STRIPE_WEBHOOK_SECRET = ""
+# BLOCKBEE_API_KEY = ""
+# BLOCKBEE_CALLBACK_SECRET = ""
+# TWILIO_ACCOUNT_SID = ""
+# TWILIO_AUTH_TOKEN = ""
+# TWILIO_VERIFY_SID = ""
+# MSG91_AUTH_KEY = ""
+# RESEND_API_KEY = ""
+# POSTHOG_API_KEY = ""
+# NEXT_PUBLIC_POSTHOG_HOST = ""
+# JWT_SECRET = ""
+# APP_URL = "https://your-domain.pages.dev"

@@ -1,0 +1,285 @@
+/* VeerGame Clone — Design Tokens as CSS Custom Properties */
+/* Generated from tokens.json — replica-brand will replace accent values */
+
+:root {
+  /* ==========================================================================
+     COLOR ROLES
+     ========================================================================== */
+
+  /* Background */
+  --color-bg-base: #111217;
+  --color-bg-elevated: #25272A;
+  --color-bg-overlay: #05012B;
+  --color-bg-card: rgba(3, 59, 59, 0.2);
+
+  /* Surface */
+  --color-surface-base: #25272A;
+  --color-surface-elevated: #374963;
+  --color-surface-sheet: #25272A;
+
+  /* Border */
+  --color-border-default: #374963;
+  --color-border-input: #5A7A9A;
+  --color-border-focus: #00A030;
+  --color-border-hairline: rgba(55, 73, 99, 0.5);
+
+  /* Text */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #D7D7D7;
+  --color-text-tertiary: #93939D;
+  --color-text-inverse: #1A1A2C;
+  --color-text-disabled: #646566;
+
+  /* Accent (replica-brand replaces these) */
+  --color-accent-base: #008828;
+  --color-accent-gradient: linear-gradient(130deg, #006820 0%, #00601C 33%, #008828 66%, #007058 100%);
+  --color-accent-gradient-alt: linear-gradient(180deg, #006820 0%, #005018 100%);
+  --color-accent-on-accent: #FFFFFF;
+  --color-accent-subtle: rgba(0, 136, 40, 0.15);
+  --color-accent-subtle-alt: rgba(0, 160, 120, 0.3);
+
+  /* Danger */
+  --color-danger-base: #A01818;
+  --color-danger-subtle: #FFEBEC;
+  --color-danger-on-danger: #FFFFFF;
+  --color-danger-secondary: #881414;
+  --color-danger-secondary-subtle: #DAFFEB;
+
+  /* Success */
+  --color-success-base: #007020;
+  --color-success-subtle: rgba(0, 112, 32, 0.15);
+  --color-success-on-success: #FFFFFF;
+  --color-success-secondary: #005818;
+
+  /* Warning */
+  --color-warning-base: #FEAA57;
+  --color-warning-subtle: rgba(254, 170, 87, 0.15);
+  --color-warning-on-warning: #1A1A2C;
+
+  /* Info */
+  --color-info-base: #1038B0;
+  --color-info-subtle: rgba(16, 56, 176, 0.15);
+  --color-info-on-info: #FFFFFF;
+
+  /* VIP */
+  --color-vip-gold: #FEAA57;
+  --color-vip-gold-subtle: rgba(254, 170, 87, 0.3);
+  --color-vip-purple: #C86EFF;
+  --color-vip-purple-subtle: rgba(200, 110, 255, 0.3);
+  --color-vip-teal: #21D9CC;
+  --color-vip-teal-subtle: rgba(33, 217, 204, 0.3);
+  --color-vip-green: #3BAF4C;
+  --color-vip-green-subtle: rgba(59, 175, 76, 0.3);
+
+  /* Overlay */
+  --color-overlay-backdrop: rgba(0, 0, 0, 0.6);
+  --color-overlay-modal: #111217;
+  --color-overlay-sheet: #25272A;
+
+  /* ==========================================================================
+     TYPOGRAPHY
+     ========================================================================== */
+
+  --font-base: Geist, Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "Fira Code", monospace;
+  --font-display: Geist, Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-price: Geist, "Avenir Heavy", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --font-size-xs: 0.625rem;
+  --font-size-sm: 0.75rem;
+  --font-size-base: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+
+  --font-line-height-xs: 0.875rem;
+  --font-line-height-sm: 1.125rem;
+  --font-line-height-base: 1.25rem;
+  --font-line-height-lg: 1.375rem;
+  --font-line-height-xl: 1.75rem;
+  --font-line-height-2xl: 2rem;
+  --font-line-height-3xl: 2.5rem;
+  --font-line-height-4xl: 3rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ==========================================================================
+     SPACING (4px base)
+     ========================================================================== */
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --space-component-xs: 0.25rem;
+  --space-component-sm: 0.5rem;
+  --space-component-md: 0.75rem;
+  --space-component-lg: 1rem;
+  --space-component-xl: 1.5rem;
+
+  /* ==========================================================================
+     RADIUS
+     ========================================================================== */
+
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+  --radius-card: 0.53333rem;
+  --radius-button: 1.06667rem;
+  --radius-modal: 0.26667rem;
+
+  /* ==========================================================================
+     SHADOW
+     ========================================================================== */
+
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.2);
+  --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0 0 0 2px var(--color-accent-base);
+  --shadow-focus-inset: inset 0 0 0 2px var(--color-accent-base);
+  --shadow-elevated: 0 8px 40px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-modal: 0 8px 40px rgba(0, 0, 0, 0.12);
+
+  /* ==========================================================================
+     MOTION
+     ========================================================================== */
+
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  --easing-linear: linear;
+  --easing-ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --easing-ease-in: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --easing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --easing-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  /* ==========================================================================
+     LAYOUT
+     ========================================================================== */
+
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 500px;
+  --breakpoint-lg: 768px;
+  --breakpoint-xl: 1024px;
+  --breakpoint-2xl: 1280px;
+
+  --max-width: 10rem;
+  --content-max-width: 9.30667rem;
+  --header-height: 2.86667rem;
+  --action-bar-height: 3.125rem;
+  --submit-bar-height: 3.125rem;
+
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-popover: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ==========================================================================
+     COMPONENT DIMENSIONS
+     ========================================================================== */
+
+  --btn-height-sm: 2rem;
+  --btn-height-md: 2.5rem;
+  --btn-height-lg: 3rem;
+  --btn-height-xl: 3.5rem;
+  --btn-icon-size-sm: 1rem;
+  --btn-icon-size-md: 1.25rem;
+  --btn-icon-size-lg: 1.5rem;
+
+  --input-height-sm: 2rem;
+  --input-height-md: 2.5rem;
+  --input-height-lg: 3rem;
+  --input-padding-h: 0.75rem;
+  --input-padding-v: 0.5rem;
+
+  --card-padding: 0.86667rem;
+  --card-gap: 0.53333rem;
+
+  --modal-max-width: 8.26667rem;
+  --modal-padding: 0.26667rem;
+  --modal-border-radius: 0.26667rem;
+
+  --toast-max-width: 8.8rem;
+  --toast-padding: 1rem 0.83333rem;
+  --toast-border-radius: 0.32rem;
+}
+
+/* Dark mode is default — light mode overrides if needed */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-base: #f7f8fa;
+    --color-bg-elevated: #ffffff;
+    --color-bg-overlay: #ebedf0;
+    --color-bg-card: rgba(3, 59, 59, 0.1);
+
+    --color-surface-base: #ffffff;
+    --color-surface-elevated: #f2f3f5;
+    --color-surface-sheet: #ffffff;
+
+    --color-border-default: #dcdee0;
+    --color-border-input: #dcdee0;
+    --color-border-hairline: rgba(50, 50, 51, 0.1);
+
+    --color-text-primary: #323233;
+    --color-text-secondary: #646566;
+    --color-text-tertiary: #969799;
+    --color-text-inverse: #ffffff;
+    --color-text-disabled: #c8c9cc;
+
+    --color-overlay-backdrop: rgba(0, 0, 0, 0.4);
+    --color-overlay-modal: #ffffff;
+    --color-overlay-sheet: #f7f8fa;
+
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-modal: 0 8px 40px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}
