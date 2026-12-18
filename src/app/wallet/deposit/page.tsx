@@ -23,7 +23,22 @@ interface DepositOrder {
   currency: string;
   method: string;
   status: string;
-  paymentDetails: Record<string, unknown>;
+  paymentDetails: {
+    upiId?: string;
+    upiUrl?: string;
+    merchantName?: string;
+    amount?: number;
+    referenceId?: string;
+    bankName?: string;
+    accountNumber?: string;
+    ifsc?: string;
+    accountHolder?: string;
+    utrInstructions?: string;
+    address?: string;
+    network?: string;
+    channelId?: string;
+    [key: string]: unknown;
+  };
   qrCodeUrl: string | null;
   expiresAt: number;
 }
@@ -45,7 +60,7 @@ export default function DepositPage() {
     try {
       const res = await fetch('/api/wallet/deposit/channels');
       if (!res.ok) throw new Error('Failed to fetch');
-      const data = await res.json();
+      const data = await res.json() as { channels: PaymentChannel[] };
       setChannels(data.channels.filter((c: PaymentChannel) => c.status));
     } catch (err) {
       console.error(err);
@@ -72,7 +87,7 @@ export default function DepositPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: amt, method: selectedChannel.type, channelId: selectedChannel.id }),
       });
-      const data = await res.json();
+      const data = await res.json() as { order: DepositOrder; error?: string };
       if (!res.ok) throw new Error(data.error || 'Failed to create order');
       setOrder(data.order);
       setSuccess('Order created! Complete payment using details below.');
@@ -262,7 +277,7 @@ export default function DepositPage() {
               <div className="space-y-4">
                 <h3 className="font-medium text-text-primary">UPI Payment</h3>
 
-                {order.paymentDetails.upiId && (
+                {(order.paymentDetails.upiId as string) && (
                   <div className="bg-surface-elevated rounded-lg p-4">
                     <div className="flex justify-between text-sm mb-2">
                       <span className="text-text-tertiary">UPI ID</span>
@@ -288,7 +303,7 @@ export default function DepositPage() {
                   </div>
                 )}
 
-                {order.qrCodeUrl && (
+                {(order.qrCodeUrl as string) && (
                   <div className="text-center">
                     <p className="text-sm text-text-tertiary mb-2">Scan QR Code</p>
                     <img
@@ -379,7 +394,7 @@ export default function DepositPage() {
                       </div>
                     </div>
                   )}
-                  {order.qrCodeUrl && (
+                  {(order.qrCodeUrl as string) && (
                     <div className="text-center">
                       <p className="text-sm text-text-tertiary mb-2">Scan QR Code</p>
                       <img

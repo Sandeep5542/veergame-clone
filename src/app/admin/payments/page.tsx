@@ -271,16 +271,158 @@ export default function AdminPaymentsPage() {
 
               {editingChannel.type && (
                 <>
-                  <div>
-                    <label className="block text-sm font-medium text-text-secondary mb-2">Config (JSON)</label>
-                    <textarea
-                      value={form.config}
-                      onChange={(e) => setForm({ ...form, config: e.target.value })}
-                      rows={10}
-                      className="input-md w-full font-mono text-sm bg-surface-elevated"
-                      spellCheck={false}
-                      placeholder='{"key_id": "", "key_secret": "", "webhook_secret": ""}'
-                    />
+                  {/* Dynamic Config Fields based on Type */}
+                  <div className="space-y-4">
+                    {editingChannel.type === 'upi' && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">UPI ID *</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).upiId || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.upiId = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., merchant@upi"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">Merchant Name</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).merchantName || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.merchantName = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., VeerGame"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {editingChannel.type === 'bank' && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">Bank Name *</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).bankName || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.bankName = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., HDFC Bank"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">Account Number *</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).accountNumber || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.accountNumber = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., 1234567890"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">IFSC Code *</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).ifsc || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.ifsc = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., HDFC0001234"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">Account Holder Name *</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).accountHolder || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.accountHolder = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., John Doe"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {editingChannel.type === 'usdt' && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">USDT Address *</label>
+                          <input
+                            type="text"
+                            value={JSON.parse(form.config).address || ''}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.address = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                            placeholder="e.g., Txxx... or 0x..."
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-text-secondary mb-2">Network *</label>
+                          <select
+                            value={JSON.parse(form.config).network || 'TRC20'}
+                            onChange={(e) => {
+                              const cfg = JSON.parse(form.config);
+                              cfg.network = e.target.value;
+                              setForm({ ...form, config: JSON.stringify(cfg, null, 2) });
+                            }}
+                            className="input-md w-full"
+                          >
+                            <option value="TRC20">TRC20 (Tron)</option>
+                            <option value="ERC20">ERC20 (Ethereum)</option>
+                            <option value="BEP20">BEP20 (BSC)</option>
+                          </select>
+                        </div>
+                      </div>
+                    )}
+
+                    {editingChannel.type === 'c2c' && (
+                      <div>
+                        <p className="text-sm text-text-tertiary">C2C payments are handled manually. Configure any required fields in JSON below.</p>
+                      </div>
+                    )}
+
+                    {/* Raw JSON Config (Advanced) */}
+                    <details className="border border-border-default rounded-lg">
+                      <summary className="p-3 font-medium text-text-secondary cursor-pointer">Advanced: Raw JSON Config</summary>
+                      <div className="p-3 border-t border-border-default">
+                        <label className="block text-sm font-medium text-text-secondary mb-2">Config (JSON)</label>
+                        <textarea
+                          value={form.config}
+                          onChange={(e) => setForm({ ...form, config: e.target.value })}
+                          rows={8}
+                          className="input-md w-full font-mono text-sm bg-surface-elevated"
+                          spellCheck={false}
+                          placeholder='{"key_id": "", "key_secret": "", "webhook_secret": ""}'
+                        />
+                      </div>
+                    </details>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

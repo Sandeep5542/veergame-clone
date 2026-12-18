@@ -51,8 +51,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Payment channel not available' }, { status: 400 });
     }
 
-    const channelConfig = channel[0].config as Record<string, unknown>;
-    const limits = channel[0].limits as { min: number; max: number; daily: number };
+    const channelConfig = JSON.parse(channel[0].config as unknown as string) as Record<string, unknown>;
+    const limits = JSON.parse(channel[0].limits as unknown as string) as { min: number; max: number; daily: number };
 
     // Validate limits
     if (amount < limits.min || amount > limits.max) {
@@ -133,22 +133,22 @@ export async function POST(request: NextRequest) {
     }
 
     // Create order
-    const now = Math.floor(Date.now() / 1000);
+    const nowSec = Math.floor(Date.now() / 1000);
     await db.insert(rechargeOrders).values({
       id: crypto.randomUUID(),
       userId: session.userId,
       amount,
       currency: 'INR',
-      method: method as any,
+      method: method as 'upi' | 'bank' | 'usdt' | 'c2c' | 'card' | 'wallet',
       status: 'pending',
-      paymentDetails,
+      paymentDetails: JSON.stringify(paymentDetails),
       referenceId,
       qrCodeUrl,
       expiresAt: expiresAt,
       callbackUrl: '/api/webhooks/internal/deposit',
-      createdAt: now,
-      updatedAt: now,
-    });
+      createdAt: nowSec,
+      updatedAt: nowSec,
+    } as any);
 
     return NextResponse.json({
       order: {

@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import type { AdminWithdrawOrder } from '@/types/admin';
 
 interface Pagination {
   page: number;
