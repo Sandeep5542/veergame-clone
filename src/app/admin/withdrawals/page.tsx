@@ -145,17 +145,51 @@ export default function AdminWithdrawalsPage() {
   if (loading && withdrawals.length === 0) {
     return (
       <div className="space-y-4">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div key={i} className="bg-surface-base rounded-xl p-6 border border-border-default animate-pulse">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-surface-elevated rounded" />
-              <div className="flex-1 space-y-2">
-                <div className="h-4 bg-surface-elevated rounded w-1/4" />
-                <div className="h-3 bg-surface-elevated rounded w-1/2" />
-              </div>
+        <div className="bg-surface-base rounded-xl p-6 border border-border-default animate-pulse">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-surface-elevated rounded" />
+            <div className="flex-1 space-y-2">
+              <div className="h-4 bg-surface-elevated rounded w-1/4" />
+              <div className="h-3 bg-surface-elevated rounded w-1/2" />
             </div>
           </div>
-        ))}
+        </div>
+        <div className="bg-surface-base rounded-xl p-6 border border-border-default animate-pulse">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-surface-elevated rounded" />
+            <div className="flex-1 space-y-2">
+              <div className="h-4 bg-surface-elevated rounded w-1/4" />
+              <div className="h-3 bg-surface-elevated rounded w-1/2" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-surface-base rounded-xl p-6 border border-border-default animate-pulse">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-surface-elevated rounded" />
+            <div className="flex-1 space-y-2">
+              <div className="h-4 bg-surface-elevated rounded w-1/4" />
+              <div className="h-3 bg-surface-elevated rounded w-1/2" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-surface-base rounded-xl p-6 border border-border-default animate-pulse">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-surface-elevated rounded" />
+            <div className="flex-1 space-y-2">
+              <div className="h-4 bg-surface-elevated rounded w-1/4" />
+              <div className="h-3 bg-surface-elevated rounded w-1/2" />
+            </div>
+          </div>
+        </div>
+        <div className="bg-surface-base rounded-xl p-6 border border-border-default animate-pulse">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-surface-elevated rounded" />
+            <div className="flex-1 space-y-2">
+              <div className="h-4 bg-surface-elevated rounded w-1/4" />
+              <div className="h-3 bg-surface-elevated rounded w-1/2" />
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
